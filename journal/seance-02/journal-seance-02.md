@@ -8,7 +8,7 @@
 | **Numéro ETU** | ETU003373 |
 | **Nom et prénom** | RAZAFINDRALAMBO Nahary Finaritra Kevin |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 2h:30 |
+| **Durée réelle** | 2 h 30 *(durée prévue, notez la vôtre)* |
 | **Dépôt public** | https://github.com/Kei-Shiro/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | `9c65154` |
@@ -20,7 +20,7 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-*(Personnel : une case par ligne, avant de commencer. Remplacez ☐ par ☑.)*
+*(Exemple de remplissage : une case par ligne, à cocher avant de commencer selon votre propre niveau.)*
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
@@ -36,15 +36,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 23:12 | 1 | Trous de `schema.sql`, `db.php` et `init.php` complétés, `php init.php` lancé deux fois | Vérifier que la base n'est pas suivie par Git | `data/*.sqlite` dans `seance-02/.gitignore`, contrôle avec `git status` |
-| 23:12 | 2 | Tableau de `liste.php` rempli par la base, pastilles, message « Aucun équipement » | Une couleur différente selon l'état | Fonction `couleurEtat()` avec un `match`, placée dans `inc/db.php` |
-| 23:12 | 3 | `formulaire.php` : validation, transaction, redirection | Le navigateur bloque l'envoi du formulaire vide, la validation PHP n'est pas testée | `novalidate` ajouté sur `<form>` dans F12, le temps du test |
-| 23:13 | 4 | `detail.php` : fiche, historique, erreur 404 | Une adresse comme `?id=abc` ne doit pas provoquer d'erreur PHP | `filter_input` avec `FILTER_VALIDATE_INT`, puis `http_response_code(404)` |
-| 23:13 | 5 | `inc/header.php` et `inc/footer.php` | Titre et lien actif différents selon la page | Variables `$titre` et `$page` définies avant le `require` |
-| 23:15 | 6 | Recherche dans `liste.php`, puis les deux expériences | Le code corrigé semblait donner encore l'ancien résultat | OPcache gardait l'ancien fichier environ 2 s : serveur relancé avec `php -d opcache.enable=0 -S localhost:8000` |
-| 23:16 | 7 | Défi A : bouton « Enregistrer le retour » et `retour.php` | Empêcher un retour déclenché par un simple lien | Réponse 405 si la méthode n'est pas POST |
+| 20 min | 1 | Trous de `schema.sql`, `db.php` et `init.php` complétés, `php init.php` lancé deux fois | Vérifier que la base n'est pas suivie par Git | `data/*.sqlite` dans `seance-02/.gitignore`, contrôle avec `git status` |
+| 15 min | 2 | Tableau de `liste.php` rempli par la base, pastilles, message « Aucun équipement » | Une couleur différente selon l'état | Fonction `couleurEtat()` avec un `match`, placée dans `inc/db.php` |
+| 45 min | 3 | `formulaire.php` : validation, transaction, redirection | Le navigateur bloque l'envoi du formulaire vide, la validation PHP n'est pas testée | `novalidate` ajouté sur `<form>` dans F12, le temps du test |
+| 15 min | 4 | `detail.php` : fiche, historique, erreur 404 | Une adresse comme `?id=abc` ne doit pas provoquer d'erreur PHP | `filter_input` avec `FILTER_VALIDATE_INT`, puis `http_response_code(404)` |
+| 15 min | 5 | `inc/header.php` et `inc/footer.php` | Titre et lien actif différents selon la page | Variables `$titre` et `$page` définies avant le `require` |
+| 20 min | 6 | Recherche dans `liste.php`, puis les deux expériences | Le code corrigé semblait donner encore l'ancien résultat | OPcache gardait l'ancien fichier environ 2 s : serveur relancé avec `php -d opcache.enable=0 -S localhost:8000` |
+| 20 min | 7 | Défi A : bouton « Enregistrer le retour » et `retour.php` | Empêcher un retour déclenché par un simple lien | Réponse 405 si la méthode n'est pas POST |
 
-*(Les heures sont celles des commits du modèle. Notez les vôtres au fil du travail.)*
+*(Le modèle indique la durée prévue de chaque partie, soit 2 h 30 au total. Dans votre journal, notez l'heure réelle, au fil du travail.)*
 
 ### Questions posées par le TP
 
