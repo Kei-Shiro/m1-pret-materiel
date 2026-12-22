@@ -66,7 +66,13 @@ require __DIR__ . '/inc/header.php';
                 <?php if ($pret['date_retour_effective'] !== null): ?>
                   <small class="text-body-secondary">Rendu le <?= e($pret['date_retour_effective']) ?></small>
                 <?php else: ?>
-                  <small class="text-warning-emphasis">Prêt en cours</small>
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <small class="text-warning-emphasis">Prêt en cours</small>
+                    <form action="retour.php" method="post">
+                      <input type="hidden" name="pret_id" value="<?= (int) $pret['id'] ?>">
+                      <button type="submit" class="btn btn-outline-success btn-sm">Enregistrer le retour</button>
+                    </form>
+                  </div>
                 <?php endif; ?>
                 <?php if ($pret['remarques'] !== null): ?>
                   <small class="d-block text-body-secondary"><?= e($pret['remarques']) ?></small>
