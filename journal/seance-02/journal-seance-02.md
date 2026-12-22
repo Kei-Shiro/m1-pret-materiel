@@ -12,7 +12,7 @@
 | **Dépôt public** | https://github.com/Kei-Shiro/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | `9c65154` |
-| **Système et version de PHP** | Linux, PHP 8.3.6 *(le vôtre : `php -v`)* |
+| **Système et version de PHP** | Windows, PHP 8.3.6 |
 
 ---
 
@@ -202,27 +202,27 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 9. Bilan
 
-*(Personnel, sauf les trois défauts, donnés comme éléments de réponse.)*
+*(Exemple fictif : un élève qui s'exprime avec ses mots. Écrivez le vôtre, à partir de ce que vous avez vraiment vécu.)*
 
-- **Une notion maintenant claire** : *(une notion précise, pas « PHP »)*
-- **Une notion encore floue** : *(elle sera reprise en séance 3)*
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : *(la vraie, elle n'est pas pénalisée)*
-- **Part du travail assistée par l'IA** (estimation en %) : *(estimation honnête, cohérente avec la section 5)*
+- **Une notion maintenant claire** : la différence entre requête préparée et échappement. Avant, je pensais que l'une remplaçait l'autre. En voyant `<script>` enregistré dans la base alors que ma requête était préparée, j'ai compris que la première protège la base et la seconde protège la page.
+- **Une notion encore floue** : le cas où deux personnes empruntent le même équipement en même temps. Je comprends que `AND etat = 'Disponible'` dans l'`UPDATE` et `rowCount()` servent à ça, mais je n'ai pas réussi à provoquer le problème pour le vérifier.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `seance-02/formulaire.php`, ligne 14. Je sais que `createFromFormat` lit la date, mais je ne sais pas à quoi sert le `!` devant `Y-m-d`.
+- **Part du travail assistée par l'IA** (estimation en %) : 15 %. Une seule question, sur les transactions (échange n° 1).
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1. Le SQL est au milieu des pages : une colonne renommée oblige à relire tous les fichiers.
-  2. Le même schéma de transaction (`beginTransaction`, `try`, `commit`, `rollBack`) est recopié dans `formulaire.php` et `retour.php`.
-  3. Tout est dans le dossier servi par le serveur : ouvrir `/init.php` dans le navigateur remet la base à zéro, et `/data/pret.sqlite` peut être téléchargé.
-- **Question à poser en début de séance 3** : *(une vraie question, liée à la notion floue)*
+  1. Le SQL est au milieu des pages : si je renomme une colonne, je dois relire tous mes fichiers.
+  2. J'ai recopié le même bloc de transaction (`beginTransaction`, `try`, `commit`, `rollBack`) dans `formulaire.php` et `retour.php`.
+  3. Tout est dans le dossier servi par le serveur : en ouvrant `/init.php` dans le navigateur, j'ai remis ma base à zéro, et on peut télécharger `/data/pret.sqlite`.
+- **Question à poser en début de séance 3** : où ranger les requêtes SQL pour que `liste.php`, `detail.php` et `formulaire.php` s'en servent sans les recopier ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☑ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☑ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☑ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☑ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☑ | ☐ |
 
 ---
 
