@@ -8,7 +8,7 @@
 | **Numéro ETU** | ETU003373 |
 | **Nom et prénom** | RAZAFINDRALAMBO Nahary Finaritra Kevin |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | *(votre durée réelle, par exemple « 2 h 15 »)* |
+| **Durée réelle** | 2h:30 |
 | **Dépôt public** | https://github.com/Kei-Shiro/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | `9c65154` |
