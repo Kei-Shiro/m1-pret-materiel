@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->commit();
 
                 // 3. Redirection : F5 recharge la page affichée, pas l'envoi du formulaire
-                header('Location: liste.php');
+                header('Location: detail.php?id=' . $saisie['equipement']);
                 exit;
             }
 
