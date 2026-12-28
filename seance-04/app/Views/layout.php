@@ -1,7 +1,6 @@
 <?php
-// Mise en page commune. Variables reçues de vue() : $titre, $contenu (HTML déjà produit par le gabarit)
+// Mise en page commune. Variables reçues de vue() : $titre, $chemin, $contenu (HTML déjà produit par la vue)
 // et $confirmation (texte ou null).
-$chemin = chemin_courant();
 $navigation = [
     '/equipements'   => 'Inventaire',
     '/prets/nouveau' => 'Emprunter',
