@@ -7,6 +7,8 @@ use Throwable;
 
 class Pret
 {
+    private const DUREE_MAX = 14;
+
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE id = :id');
@@ -47,6 +49,8 @@ class Pret
         // Au format AAAA-MM-JJ, l'ordre alphabétique est aussi l'ordre des dates
         if ($sortieOk && $retourOk && $valeurs['date_retour'] < $valeurs['date_sortie']) {
             $erreurs[] = 'Le retour prévu ne peut pas être antérieur à la sortie.';
+        } elseif ($sortieOk && $retourOk && self::duree($valeurs['date_sortie'], $valeurs['date_retour']) > self::DUREE_MAX) {
+            $erreurs[] = 'Un prêt ne peut pas dépasser ' . self::DUREE_MAX . ' jours.';
         }
 
         if (!Equipement::estDisponible($valeurs['equipement'])) {
@@ -118,6 +122,12 @@ class Pret
             $pdo->rollBack();
             throw $exception;
         }
+    }
+
+    // Nombre de jours entre deux dates valides
+    private static function duree(string $debut, string $fin): int
+    {
+        return (new DateTime($debut))->diff(new DateTime($fin))->days;
     }
 
     // Vérifie qu'une date existe vraiment, au format AAAA-MM-JJ

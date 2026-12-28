@@ -44,6 +44,8 @@ verifier(Pret::valider($valide) === [], 'valider : cas valide');
 verifier(Pret::valider(['email' => 'koto'] + $valide) === ["L'adresse e-mail n'est pas valide."], 'valider : e-mail invalide');
 verifier(Pret::valider(['equipement' => 2] + $valide) === ['Choisissez un équipement disponible.'], 'valider : équipement déjà prêté');
 verifier(Pret::valider(['date_retour' => '2026-11-30'] + $valide) === ['Le retour prévu ne peut pas être antérieur à la sortie.'], 'valider : retour avant la sortie');
+verifier(Pret::valider(['date_retour' => '2026-12-15'] + $valide) === [], 'valider : prêt de 14 jours accepté');
+verifier(Pret::valider(['date_retour' => '2026-12-16'] + $valide) === ['Un prêt ne peut pas dépasser 14 jours.'], 'valider : prêt de 15 jours refusé');
 
 verifier(Pret::enregistrer($valide), 'enregistrer : prêt accepté');
 verifier(Equipement::trouver(3)['etat'] === 'Prêté', "enregistrer : l'équipement passe à « Prêté »");
