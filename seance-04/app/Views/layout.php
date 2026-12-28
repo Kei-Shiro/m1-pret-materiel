@@ -4,6 +4,7 @@
 $navigation = [
     '/equipements'   => 'Inventaire',
     '/prets/nouveau' => 'Emprunter',
+    '/prets/retards' => 'Retards',
 ];
 ?>
 <!DOCTYPE html>

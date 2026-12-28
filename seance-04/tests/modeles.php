@@ -57,6 +57,21 @@ verifier(Equipement::estDisponible(3), "rendre : l'équipement redevient « Disp
 verifier(!Pret::rendre($pret['id']), 'rendre : second retour refusé');
 verifier(!Pret::rendre(999), 'rendre : prêt inexistant refusé');
 
+// Dates relatives à aujourd'hui, pour que le résultat ne dépende pas du jour où les tests sont lancés
+function pret_prevu(int $equipement, string $retour, array $valide): void
+{
+    Pret::enregistrer(['equipement' => $equipement, 'date_retour' => date('Y-m-d', strtotime($retour))] + $valide);
+}
+Database::connexion()->exec(file_get_contents(RACINE . '/schema.sql'));
+Database::connexion()->exec('DELETE FROM prets');
+pret_prevu(1, '-3 days', $valide);
+pret_prevu(3, 'today', $valide);
+$retards = Pret::enRetard();
+verifier(array_column($retards, 'reference') === ['VP-001'], "enRetard : un retour prévu aujourd'hui n'est pas en retard");
+verifier($retards[0]['jours_retard'] === 3, 'enRetard : nombre de jours de retard');
+Pret::rendre($retards[0]['id']);
+verifier(Pret::enRetard() === [], 'enRetard : un prêt rendu disparaît');
+
 Database::fermer();
 unlink(DB_FILE);
 

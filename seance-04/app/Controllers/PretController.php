@@ -20,6 +20,12 @@ class PretController extends Controller
         ]);
     }
 
+    // GET /prets/retards
+    public function retards(): void
+    {
+        $this->vue('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
+    }
+
     // POST /prets/nouveau
     public function enregistrer(): void
     {
