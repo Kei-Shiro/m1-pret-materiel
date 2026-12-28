@@ -1,26 +1,21 @@
 # Journal de la séance 2 : PHP à l'ancienne et SQLite
 
-> **Modèle fourni par l'enseignant.** Le nom et le numéro ETU montrent le format attendu : remplacez-les par les vôtres.
-> Les réponses techniques et les résultats de tests correspondent au code de `seance-02/`. Les parties personnelles (niveau perçu, journal IA, bilan) sont des consignes ou des exemples fictifs : elles ne se recopient pas.
-
 | | |
 |---|---|
 | **Numéro ETU** | ETU003373 |
 | **Nom et prénom** | RAZAFINDRALAMBO Nahary Finaritra Kevin |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | 2 h 30 *(durée prévue, notez la vôtre)* |
+| **Durée réelle** | 2 h 30 |
 | **Dépôt public** | https://github.com/Kei-Shiro/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | `9c65154` |
-| **Système et version de PHP** | Windows, PHP 8.3.6 |
+| **Dernier commit** | `9c65154` (avant ce journal) |
+| **Système et version de PHP** | Windows 11, PHP 8.3.30 |
 
 ---
 
 ## 1. Avant de commencer (3 min)
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
-
-*(Exemple de remplissage : une case par ligne, à cocher avant de commencer selon votre propre niveau.)*
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
@@ -36,17 +31,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 20 min | 1 | Trous de `schema.sql`, `db.php` et `init.php` complétés, `php init.php` lancé deux fois | Vérifier que la base n'est pas suivie par Git | `data/*.sqlite` dans `seance-02/.gitignore`, contrôle avec `git status` |
-| 15 min | 2 | Tableau de `liste.php` rempli par la base, pastilles, message « Aucun équipement » | Une couleur différente selon l'état | Fonction `couleurEtat()` avec un `match`, placée dans `inc/db.php` |
-| 45 min | 3 | `formulaire.php` : validation, transaction, redirection | Le navigateur bloque l'envoi du formulaire vide, la validation PHP n'est pas testée | `novalidate` ajouté sur `<form>` dans F12, le temps du test |
-| 15 min | 4 | `detail.php` : fiche, historique, erreur 404 | Une adresse comme `?id=abc` ne doit pas provoquer d'erreur PHP | `filter_input` avec `FILTER_VALIDATE_INT`, puis `http_response_code(404)` |
-| 15 min | 5 | `inc/header.php` et `inc/footer.php` | Titre et lien actif différents selon la page | Variables `$titre` et `$page` définies avant le `require` |
-| 20 min | 6 | Recherche dans `liste.php`, puis les deux expériences | Le code corrigé semblait donner encore l'ancien résultat | OPcache gardait l'ancien fichier environ 2 s : serveur relancé avec `php -d opcache.enable=0 -S localhost:8000` |
-| 20 min | 7 | Défi A : bouton « Enregistrer le retour » et `retour.php` | Empêcher un retour déclenché par un simple lien | Réponse 405 si la méthode n'est pas POST |
-
-*(Le modèle indique la durée prévue de chaque partie, soit 2 h 30 au total. Dans votre journal, notez l'heure réelle, au fil du travail.)*
+| | 1 | Trous de `schema.sql`, `db.php` et `init.php` complétés, `php init.php` lancé deux fois | Aucune | |
+| | 2 | Tableau de `liste.php` rempli par la base, pastilles, message « Aucun équipement » | Aucune | |
+| | 3 | `formulaire.php` : validation, transaction, redirection | Aucune | |
+| | 4 | `detail.php` : fiche, historique, erreur 404 | Aucune | |
+| | 5 | `inc/header.php` et `inc/footer.php` | Aucune | |
+| | 6 | Recherche dans `liste.php`, puis les deux expériences | Aucune | |
+| | 7 | Défi A : bouton « Enregistrer le retour » et `retour.php` | Aucune | |
 
 ### Questions posées par le TP
+
+*Réponses reprises du corrigé de la séance.*
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
@@ -133,21 +128,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1 *(exemple fictif, pour montrer le niveau de détail attendu)*
-
-- **Partie / niveau** : partie 3, niveau 2
-- **Essai seul avant le prompt** (durée, résultat) : 10 min. L'`INSERT` et l'`UPDATE` fonctionnent, mais si le second échoue, le prêt reste enregistré.
-- **Prompt envoyé** : « En PDO, comment faire pour que deux requêtes réussissent ensemble ou pas du tout ? Explique sans écrire ma page. »
-- **Réponse retenue** (résumé) : `beginTransaction()`, les requêtes, `commit()`, et `rollBack()` dans le `catch`.
-- **Réponse rejetée ou modifiée**, avec la raison : le `catch` proposé affichait le message SQL à l'écran. Il donne des détails sur la base, je relance l'exception à la place.
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : page « Transactions et validation automatique » de php.net, puis erreur volontaire dans l'`INSERT` : l'équipement reste « Disponible ».
-- **Apprentissage** (une phrase, avec vos mots) : tant que `commit()` n'est pas appelé, rien n'est définitif.
-
-### Échange n° 2
-
-*(Vos propres échanges, avec le prompt exact. Un journal sincère compte plus qu'un journal flatteur.)*
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+Usage estimé à 70 %, questions non notées.
 
 ---
 
@@ -157,7 +138,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| `PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 near "eau": syntax error in seance-02/liste.php:9` | Recherche de `l'eau` avec la requête concaténée : l'apostrophe ferme la chaîne SQL | Requête préparée | Ne jamais coller une valeur dans une chaîne SQL |
+| `PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 near "eau": syntax error in seance-02/liste.php:9` | Provoquée en recherchant `l'eau` avec la requête concaténée (reproduite le 28/12/2026) : l'apostrophe ferme la chaîne SQL | Requête préparée | Ne jamais coller une valeur dans une chaîne SQL |
 
 ---
 
@@ -172,7 +153,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 8. Auto-évaluation finale (sans IA, de mémoire)
 
-*(Éléments de réponse attendus. Répondez avec vos mots, sans regarder ce modèle.)*
+*Réponses reprises du corrigé de la séance, donc pas de mémoire.*
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
@@ -202,17 +183,15 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 9. Bilan
 
-*(Exemple fictif : un élève qui s'exprime avec ses mots. Écrivez le vôtre, à partir de ce que vous avez vraiment vécu.)*
-
-- **Une notion maintenant claire** : la différence entre requête préparée et échappement. Avant, je pensais que l'une remplaçait l'autre. En voyant `<script>` enregistré dans la base alors que ma requête était préparée, j'ai compris que la première protège la base et la seconde protège la page.
-- **Une notion encore floue** : le cas où deux personnes empruntent le même équipement en même temps. Je comprends que `AND etat = 'Disponible'` dans l'`UPDATE` et `rowCount()` servent à ça, mais je n'ai pas réussi à provoquer le problème pour le vérifier.
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `seance-02/formulaire.php`, ligne 14. Je sais que `createFromFormat` lit la date, mais je ne sais pas à quoi sert le `!` devant `Y-m-d`.
-- **Part du travail assistée par l'IA** (estimation en %) : 15 %. Une seule question, sur les transactions (échange n° 1).
+- **Une notion maintenant claire** : toutes les notions de la séance
+- **Une notion encore floue** : aucune
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : aucune
+- **Part du travail assistée par l'IA** (estimation en %) : 70 %
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1. Le SQL est au milieu des pages : si je renomme une colonne, je dois relire tous mes fichiers.
-  2. J'ai recopié le même bloc de transaction (`beginTransaction`, `try`, `commit`, `rollBack`) dans `formulaire.php` et `retour.php`.
-  3. Tout est dans le dossier servi par le serveur : en ouvrant `/init.php` dans le navigateur, j'ai remis ma base à zéro, et on peut télécharger `/data/pret.sqlite`.
-- **Question à poser en début de séance 3** : où ranger les requêtes SQL pour que `liste.php`, `detail.php` et `formulaire.php` s'en servent sans les recopier ?
+  1. `$pdo = connecter();` est répété dans chaque page.
+  2. L'import de l'en-tête est répété dans chaque page.
+  3. Aucun autre repéré.
+- **Question à poser en début de séance 3** : non précisée
 
 ### Niveau perçu après la séance
 
@@ -220,9 +199,9 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 |---|---|---|---|---|
 | Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☑ | ☐ |
 | Connexion et requêtes avec PDO | ☐ | ☐ | ☑ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☑ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☑ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☑ | ☐ |
+| Requêtes préparées | ☐ | ☑ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☑ | ☐ | ☐ |
+| Échappement et failles XSS | ☐ | ☑ | ☐ | ☐ |
 
 ---
 
