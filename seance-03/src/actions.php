@@ -111,6 +111,7 @@ function action_enregistrer(): void
         return;
     }
 
+    annoncer('Prêt enregistré.');
     rediriger('/equipements/' . $saisie['equipement']);
 }
 
@@ -143,6 +144,7 @@ function action_retour(int $id): void
         throw $exception;
     }
 
+    annoncer('Retour enregistré.');
     rediriger('/equipements/' . $pret['equipement_id']);
 }
 

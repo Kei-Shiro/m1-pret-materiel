@@ -1,5 +1,6 @@
 <?php
-// Mise en page commune. Variables reçues de vue() : $titre et $contenu (HTML déjà produit par le gabarit).
+// Mise en page commune. Variables reçues de vue() : $titre, $contenu (HTML déjà produit par le gabarit)
+// et $confirmation (texte ou null).
 $chemin = chemin_courant();
 $navigation = [
     '/equipements'   => 'Inventaire',
@@ -36,6 +37,12 @@ $navigation = [
       </div>
     </nav>
   </header>
+
+  <?php if ($confirmation !== null): ?>
+    <div class="container pt-4">
+      <div class="alert alert-success mb-0" role="status"><?= e($confirmation) ?></div>
+    </div>
+  <?php endif; ?>
 
 <?= $contenu ?>
   <footer class="mt-auto border-top bg-body-tertiary">
