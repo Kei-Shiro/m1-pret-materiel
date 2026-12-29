@@ -1,0 +1,16 @@
+{
+    "name": "etu/pret-materiel",
+    "description": "Application de prêt de matériel, séance 5",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo_sqlite": "*",
+        "flightphp/core": "^3.19"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
