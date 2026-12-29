@@ -21,3 +21,64 @@ function url(string $chemin = '/'): string
 {
     return '/' . ltrim($chemin, '/');
 }
+
+// Chemin demandé, sans paramètres ni barre finale. Pour Flight, « url » contient aussi les paramètres.
+function chemin(): string
+{
+    $chemin = parse_url(Flight::request()->url, PHP_URL_PATH) ?: '/';
+    return $chemin === '/' ? '/' : rtrim($chemin, '/');
+}
+
+// Nettoie une valeur reçue. Une adresse comme ?q[]=x envoie un tableau : il est traité comme un champ vide.
+function texte(mixed $valeur): string
+{
+    return is_string($valeur) ? trim($valeur) : '';
+}
+
+// Rend la vue dans la variable $contenu, puis la mise en page qui l'affiche
+function afficher(string $gabarit, array $donnees, string $titre): void
+{
+    Flight::render($gabarit, $donnees + ['titre' => $titre], 'contenu');
+    Flight::render('layout', [
+        'titre'        => $titre,
+        'chemin'       => chemin(),
+        'confirmation' => lire_message(),
+    ]);
+}
+
+// Affiche la page d'erreur dans la mise en page, avec son code HTTP, et arrête le traitement
+function erreur(int $code, string $message): never
+{
+    ob_start();
+    afficher('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
+    Flight::halt($code, ob_get_clean());
+    exit;
+}
+
+// Garde un message en session, pour la page affichée après la redirection
+function annoncer(string $message): void
+{
+    demarrer_session();
+    $_SESSION['message'] = $message;
+}
+
+// Renvoie le message en attente et l'efface : il ne s'affiche qu'une fois
+function lire_message(): ?string
+{
+    // Sans cookie de session, aucun message n'attend : inutile d'ouvrir une session
+    if (!isset(Flight::request()->cookies[session_name()])) {
+        return null;
+    }
+
+    demarrer_session();
+    $message = $_SESSION['message'] ?? null;
+    unset($_SESSION['message']);
+    return $message;
+}
+
+function demarrer_session(): void
+{
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax', 'use_strict_mode' => true]);
+    }
+}

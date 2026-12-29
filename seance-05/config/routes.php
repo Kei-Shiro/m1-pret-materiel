@@ -1,15 +1,12 @@
 <?php
 use App\Controllers\AccueilController;
 use App\Controllers\EquipementController;
-use App\Controllers\PretController;
 
-// Méthode HTTP, motif du chemin, [contrôleur, méthode à appeler]. \d+ n'accepte que des chiffres.
-return [
-    ['GET',  '#^/$#',                    [AccueilController::class, 'index']],
-    ['GET',  '#^/equipements$#',         [EquipementController::class, 'liste']],
-    ['GET',  '#^/equipements/(\d+)$#',   [EquipementController::class, 'detail']],
-    ['GET',  '#^/prets/nouveau$#',       [PretController::class, 'formulaire']],
-    ['GET',  '#^/prets/retards$#',       [PretController::class, 'retards']],
-    ['POST', '#^/prets/nouveau$#',       [PretController::class, 'enregistrer']],
-    ['POST', '#^/prets/(\d+)/retour$#',  [PretController::class, 'retour']],
-];
+// @id:[0-9]+ nomme le paramètre « id » et n'accepte que des chiffres
+Flight::route('GET /', [AccueilController::class, 'index']);
+Flight::route('GET /equipements', [EquipementController::class, 'liste']);
+Flight::route('GET /equipements/@id:[0-9]+', [EquipementController::class, 'detail']);
+
+Flight::map('notFound', function (): void {
+    erreur(404, 'Page introuvable.');
+});

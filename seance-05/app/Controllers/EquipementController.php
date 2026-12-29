@@ -1,28 +1,29 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
-class EquipementController extends Controller
+class EquipementController
 {
     // GET /equipements
     public function liste(): void
     {
-        $q = $this->requete->get('q');
-        $this->vue('liste', ['q' => $q, 'equipements' => Equipement::tous($q)], 'Inventaire');
+        $q = texte(Flight::request()->query->q);
+        afficher('liste', ['q' => $q, 'equipements' => Equipement::tous($q)], 'Inventaire');
     }
 
-    // GET /equipements/{id}
-    public function detail(int $id): void
+    // GET /equipements/@id : Flight transmet l'identifiant sous forme de texte
+    public function detail(string $id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
         if ($equipement === false) {
-            $this->erreur(404, 'Aucun équipement ne correspond à cette adresse.');
+            erreur(404, 'Aucun équipement ne correspond à cette adresse.');
         }
 
-        $this->vue(
+        afficher(
             'detail',
             ['equipement' => $equipement, 'prets' => Pret::deEquipement($id)],
             $equipement['reference'] . ' · ' . $equipement['designation']

@@ -1,5 +1,5 @@
 <?php
-// Mise en page commune. Variables reçues de vue() : $titre, $chemin, $contenu (HTML déjà produit par la vue)
+// Mise en page commune. Variables reçues de afficher() : $titre, $chemin, $contenu (HTML déjà produit par la vue)
 // et $confirmation (texte ou null).
 $navigation = [
     '/equipements'   => 'Inventaire',
