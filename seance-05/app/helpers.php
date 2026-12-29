@@ -55,6 +55,35 @@ function erreur(int $code, string $message): never
     exit;
 }
 
+// Note le détail d'une erreur dans data/erreurs.log, pour le développeur seulement
+function journaliser(Throwable $exception): void
+{
+    $ligne = sprintf(
+        "[%s] %s %s | %s : %s | %s:%d\n%s\n\n",
+        date('Y-m-d H:i:s'),
+        Flight::request()->method,
+        chemin(),
+        $exception::class,
+        $exception->getMessage(),
+        $exception->getFile(),
+        $exception->getLine(),
+        $exception->getTraceAsString()
+    );
+
+    // Si data/ n'est pas accessible en écriture, le message part dans le journal de PHP
+    if (!@error_log($ligne, 3, JOURNAL_ERREURS)) {
+        error_log($ligne);
+    }
+}
+
+// Efface la page commencée avant une erreur, pour ne pas l'envoyer avec la page d'erreur
+function vider_tampons(): void
+{
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+}
+
 // Garde un message en session, pour la page affichée après la redirection
 function annoncer(string $message): void
 {
