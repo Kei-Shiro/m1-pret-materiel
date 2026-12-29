@@ -1,11 +1,11 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
-class PretController extends Controller
+class PretController
 {
     // GET /prets/nouveau
     public function formulaire(): void
@@ -13,7 +13,7 @@ class PretController extends Controller
         $this->afficherFormulaire([
             'emprunteur'  => '',
             'email'       => '',
-            'equipement'  => (int) $this->requete->get('equipement'),
+            'equipement'  => (int) texte(Flight::request()->query->equipement),
             'date_sortie' => '',
             'date_retour' => '',
             'remarques'   => '',
@@ -23,19 +23,20 @@ class PretController extends Controller
     // GET /prets/retards
     public function retards(): void
     {
-        $this->vue('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
+        afficher('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
     }
 
     // POST /prets/nouveau
     public function enregistrer(): void
     {
+        $donnees = Flight::request()->data;
         $saisie = [
-            'emprunteur'  => $this->requete->post('emprunteur'),
-            'email'       => $this->requete->post('email'),
-            'equipement'  => (int) $this->requete->post('equipement'),
-            'date_sortie' => $this->requete->post('date_sortie'),
-            'date_retour' => $this->requete->post('date_retour'),
-            'remarques'   => $this->requete->post('remarques'),
+            'emprunteur'  => texte($donnees->emprunteur),
+            'email'       => texte($donnees->email),
+            'equipement'  => (int) texte($donnees->equipement),
+            'date_sortie' => texte($donnees->date_sortie),
+            'date_retour' => texte($donnees->date_retour),
+            'remarques'   => texte($donnees->remarques),
         ];
 
         $erreurs = Pret::valider($saisie);
@@ -43,34 +44,35 @@ class PretController extends Controller
             $erreurs[] = "Cet équipement vient d'être prêté à quelqu'un d'autre.";
         }
         if ($erreurs !== []) {
-            http_response_code(422);
+            Flight::response()->status(422);
             $this->afficherFormulaire($saisie, $erreurs);
             return;
         }
 
-        $this->annoncer('Prêt enregistré.');
-        $this->rediriger('/equipements/' . $saisie['equipement']);
+        annoncer('Prêt enregistré.');
+        Flight::redirect(url('/equipements/' . $saisie['equipement']));
     }
 
-    // POST /prets/{id}/retour
-    public function retour(int $id): void
+    // POST /prets/@id/retour : Flight transmet l'identifiant sous forme de texte
+    public function retour(string $id): void
     {
+        $id = (int) $id;
         $pret = Pret::trouver($id);
         if ($pret === false) {
-            $this->erreur(404, "Ce prêt n'existe pas.");
+            erreur(404, "Ce prêt n'existe pas.");
         }
         if (!Pret::rendre($id)) {
-            $this->erreur(409, 'Ce prêt a déjà été rendu.');
+            erreur(409, 'Ce prêt a déjà été rendu.');
         }
 
-        $this->annoncer('Retour enregistré.');
-        $this->rediriger('/equipements/' . $pret['equipement_id']);
+        annoncer('Retour enregistré.');
+        Flight::redirect(url('/equipements/' . $pret['equipement_id']));
     }
 
     // Affiche le formulaire de prêt, vide ou avec la saisie refusée
     private function afficherFormulaire(array $saisie, array $erreurs = []): void
     {
-        $this->vue(
+        afficher(
             'formulaire',
             ['saisie' => $saisie, 'erreurs' => $erreurs, 'disponibles' => Equipement::disponibles()],
             'Emprunter'
