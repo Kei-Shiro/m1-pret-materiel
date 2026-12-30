@@ -55,12 +55,12 @@ function erreur(int $code, string $message): never
     exit;
 }
 
-// Note le détail d'une erreur dans data/erreurs.log, pour le développeur seulement
+// Note le détail d'une erreur dans le journal de PHP, pour le développeur seulement.
+// Avec Docker : docker compose logs web. Sans Docker : le terminal de php -S.
 function journaliser(Throwable $exception): void
 {
     $ligne = sprintf(
-        "[%s] %s %s | %s : %s | %s:%d\n%s\n\n",
-        date('Y-m-d H:i:s'),
+        "%s %s | %s : %s | %s:%d\n%s",
         Flight::request()->method,
         chemin(),
         $exception::class,
@@ -70,10 +70,7 @@ function journaliser(Throwable $exception): void
         $exception->getTraceAsString()
     );
 
-    // Si data/ n'est pas accessible en écriture, le message part dans le journal de PHP
-    if (!@error_log($ligne, 3, JOURNAL_ERREURS)) {
-        error_log($ligne);
-    }
+    error_log($ligne);
 }
 
 // Efface la page commencée avant une erreur, pour ne pas l'envoyer avec la page d'erreur
