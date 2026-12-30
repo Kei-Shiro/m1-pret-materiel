@@ -1,0 +1,11 @@
+.git
+vendor
+data/*.sqlite
+Dockerfile
+docker-compose*.yml
+
+# Fichiers de travail, inutiles à l'application
+.dockerignore
+.gitattributes
+.gitignore
+CONCEPTION.md

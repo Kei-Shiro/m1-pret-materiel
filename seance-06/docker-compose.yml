@@ -1,0 +1,22 @@
+services:
+  web:
+    build: .
+    image: pret-materiel
+    ports:
+      # Accessible depuis cette machine seulement : l'application n'a pas de connexion
+      - "127.0.0.1:8080:80"
+    environment:
+      # Chemin dans le conteneur, à l'intérieur du volume
+      DB_FILE: /var/www/html/data/pret.sqlite
+    volumes:
+      - donnees:/var/www/html/data
+    healthcheck:
+      # -f : curl échoue si la page répond par une erreur (4xx ou 5xx)
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  donnees:
