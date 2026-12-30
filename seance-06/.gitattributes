@@ -1,0 +1,2 @@
+# Avec des fins de ligne Windows, Linux ne trouve pas l'interpréteur du script
+docker/entrypoint.sh text eol=lf
